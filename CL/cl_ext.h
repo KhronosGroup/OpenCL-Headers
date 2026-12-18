@@ -3959,6 +3959,78 @@ clSetContentSizeBufferPoCL(
 #define CL_KHR_BYTE_ADDRESSABLE_STORE_EXTENSION_VERSION CL_MAKE_VERSION(1, 0, 0)
 
 /***************************************************************
+* cl_khr_cooperative_matrix
+***************************************************************/
+#define cl_khr_cooperative_matrix 1
+#define CL_KHR_COOPERATIVE_MATRIX_EXTENSION_NAME \
+    "cl_khr_cooperative_matrix"
+
+
+#define CL_KHR_COOPERATIVE_MATRIX_EXTENSION_VERSION CL_MAKE_VERSION(1, 0, 0)
+
+/* cl_device_info */
+#define CL_DEVICE_COOPERATIVE_MATRIX_POINTER_ALIGNMENT_KHR  0x107A
+#define CL_DEVICE_COOPERATIVE_MATRIX_STRIDE_MULTIPLE_KHR    0x107B
+
+/* cl_device_cooperative_matrix_info_khr */
+#define CL_DEVICE_COOPERATIVE_MATRIX_DEFAULT_SUB_GROUP_VARIANTS_KHR 0x1078
+#define CL_DEVICE_COOPERATIVE_MATRIX_SUB_GROUP_VARIANTS_KHR 0x1079
+
+typedef cl_uint             cl_device_cooperative_matrix_component_type_khr;
+typedef cl_uint             cl_device_cooperative_matrix_info_khr;
+typedef struct _cl_device_cooperative_matrix_variant_khr {
+    cl_uint m_size;
+    cl_uint n_size;
+    cl_uint k_size;
+    cl_device_cooperative_matrix_component_type_khr a_type;
+    cl_device_cooperative_matrix_component_type_khr b_type;
+    cl_device_cooperative_matrix_component_type_khr c_type;
+    cl_device_cooperative_matrix_component_type_khr result_type;
+    cl_bool saturating_accumulation;
+} cl_device_cooperative_matrix_variant_khr;
+
+/* cl_device_cooperative_matrix_component_type_khr */
+#define CL_DEVICE_COOPERATIVE_MATRIX_COMPONENT_TYPE_FP16_KHR 0
+#define CL_DEVICE_COOPERATIVE_MATRIX_COMPONENT_TYPE_FP32_KHR 1
+#define CL_DEVICE_COOPERATIVE_MATRIX_COMPONENT_TYPE_FP64_KHR 2
+#define CL_DEVICE_COOPERATIVE_MATRIX_COMPONENT_TYPE_SINT8_KHR 3
+#define CL_DEVICE_COOPERATIVE_MATRIX_COMPONENT_TYPE_SINT16_KHR 4
+#define CL_DEVICE_COOPERATIVE_MATRIX_COMPONENT_TYPE_SINT32_KHR 5
+#define CL_DEVICE_COOPERATIVE_MATRIX_COMPONENT_TYPE_SINT64_KHR 6
+#define CL_DEVICE_COOPERATIVE_MATRIX_COMPONENT_TYPE_UINT8_KHR 7
+#define CL_DEVICE_COOPERATIVE_MATRIX_COMPONENT_TYPE_UINT16_KHR 8
+#define CL_DEVICE_COOPERATIVE_MATRIX_COMPONENT_TYPE_UINT32_KHR 9
+#define CL_DEVICE_COOPERATIVE_MATRIX_COMPONENT_TYPE_UINT64_KHR 10
+
+
+typedef cl_int CL_API_CALL
+clGetDeviceCooperativeMatrixInfoKHR_t(
+    cl_device_id device,
+    cl_device_cooperative_matrix_info_khr param_name,
+    size_t input_value_size,
+    const void* input_value,
+    size_t param_value_size,
+    void* param_value,
+    size_t* param_value_size_ret);
+
+typedef clGetDeviceCooperativeMatrixInfoKHR_t *
+clGetDeviceCooperativeMatrixInfoKHR_fn ;
+
+#if !defined(CL_NO_NON_ICD_DISPATCH_EXTENSION_PROTOTYPES)
+
+extern CL_API_ENTRY cl_int CL_API_CALL
+clGetDeviceCooperativeMatrixInfoKHR(
+    cl_device_id device,
+    cl_device_cooperative_matrix_info_khr param_name,
+    size_t input_value_size,
+    const void* input_value,
+    size_t param_value_size,
+    void* param_value,
+    size_t* param_value_size_ret) ;
+
+#endif /* !defined(CL_NO_NON_ICD_DISPATCH_EXTENSION_PROTOTYPES) */
+
+/***************************************************************
 * cl_khr_device_enqueue_local_arg_types
 ***************************************************************/
 #define cl_khr_device_enqueue_local_arg_types 1
@@ -4704,6 +4776,44 @@ clSetKernelArgDevicePointerEXT(
 #define CL_ARM_INTEGER_DOT_PRODUCT_INT8_EXTENSION_VERSION CL_MAKE_VERSION(1, 0, 0)
 
 /***************************************************************
+* cl_arm_memory_controls
+***************************************************************/
+#define cl_arm_memory_controls 1
+#define CL_ARM_MEMORY_CONTROLS_EXTENSION_NAME \
+    "cl_arm_memory_controls"
+
+
+#define CL_ARM_MEMORY_CONTROLS_EXTENSION_VERSION CL_MAKE_VERSION(0, 2, 0)
+
+/* Types */
+typedef cl_bitfield         cl_device_memory_controls_capabilities_arm;
+typedef cl_bitfield         cl_mem_coherency_flags_arm;
+typedef cl_uint             cl_kernel_exec_info_local_memory_backing_arm;
+
+/* cl_device_info */
+#define CL_DEVICE_MEMORY_CONTROLS_CAPABILITIES_ARM          0x41F5
+
+/* cl_device_memory_controls_capabilities_arm */
+#define CL_DEVICE_MEMORY_CONTROLS_COHERENCY_ARM             (1 << 0)
+#define CL_DEVICE_MEMORY_CONTROLS_LOCAL_MEMORY_ARM          (1 << 1)
+
+/* cl_mem_properties */
+#define CL_MEM_COHERENCY_ARM                                0x41F6
+
+/* cl_mem_coherency_flags_arm */
+#define CL_MEM_COHERENCY_INNER_SHAREABLE_ARM                (1 << 0)
+#define CL_MEM_COHERENCY_OUTER_SHAREABLE_ARM                (1 << 1)
+
+/* cl_kernel_exec_info */
+#define CL_KERNEL_EXEC_INFO_LOCAL_MEMORY_BACKING_ARM        0x41F7
+#define CL_KERNEL_EXEC_INFO_LOCAL_MEMORY_HASHING_ARM        0x41F8
+
+/* cl_kernel_exec_info */
+#define CL_KERNEL_EXEC_INFO_LOCAL_MEMORY_BACKING_GLOBAL_ARM 1
+#define CL_KERNEL_EXEC_INFO_LOCAL_MEMORY_BACKING_COMPUTE_UNIT_ARM 2
+#define CL_KERNEL_EXEC_INFO_LOCAL_MEMORY_BACKING_AUTO_ARM   3
+
+/***************************************************************
 * cl_arm_non_uniform_work_group_size
 ***************************************************************/
 #define cl_arm_non_uniform_work_group_size 1
@@ -4743,6 +4853,23 @@ clCancelCommandsIMG(
     size_t num_events_in_list) ;
 
 #endif /* !defined(CL_NO_NON_ICD_DISPATCH_EXTENSION_PROTOTYPES) */
+
+/***************************************************************
+* cl_img_external_semaphore_fast_path (beta)
+***************************************************************/
+#if defined(CL_ENABLE_BETA_EXTENSIONS)
+
+#define cl_img_external_semaphore_fast_path 1
+#define CL_IMG_EXTERNAL_SEMAPHORE_FAST_PATH_EXTENSION_NAME \
+    "cl_img_external_semaphore_fast_path"
+
+
+#define CL_IMG_EXTERNAL_SEMAPHORE_FAST_PATH_EXTENSION_VERSION CL_MAKE_VERSION(0, 2, 0)
+
+/* cl_semaphore_properties_khr */
+#define CL_SEMAPHORE_FAST_PATH_IMG                          0x422D
+
+#endif /* defined(CL_ENABLE_BETA_EXTENSIONS) */
 
 /***************************************************************
 * cl_img_safety_mechanisms
@@ -4845,6 +4972,48 @@ typedef struct _cl_kernel_allocation_info_intel {
 
 /* cl_kernel_work_group_info */
 #define CL_KERNEL_ALLOCATIONS_INFO_INTEL                    0x425A
+
+/***************************************************************
+* cl_intel_level_zero_interop
+***************************************************************/
+#define cl_intel_level_zero_interop 1
+#define CL_INTEL_LEVEL_ZERO_INTEROP_EXTENSION_NAME \
+    "cl_intel_level_zero_interop"
+
+
+#define CL_INTEL_LEVEL_ZERO_INTEROP_EXTENSION_VERSION CL_MAKE_VERSION(1, 0, 0)
+
+/* cl_context_properties */
+#define CL_CONTEXT_L0_HANDLE_INTEL                          0x42B0
+
+/* cl_context_info */
+/* enum CL_CONTEXT_L0_HANDLE_INTEL */
+
+/* cl_queue_properties */
+#define CL_QUEUE_L0_IMMEDIATE_CMD_LIST_HANDLE_INTEL         0x42B1
+
+/* cl_command_queue_info */
+/* enum CL_QUEUE_L0_IMMEDIATE_CMD_LIST_HANDLE_INTEL */
+
+/* cl_event_info */
+#define CL_EVENT_L0_HANDLE_INTEL                            0x42B2
+
+/* cl_mem_properties */
+#define CL_MEM_L0_HANDLE_INTEL                              0x42B3
+#define CL_IMAGE_L0_HANDLE_INTEL                            0x42B6
+#define CL_IMAGE_L0_HANDLE_LIST_END_INTEL                   0
+
+/* cl_mem_info */
+/* enum CL_MEM_L0_HANDLE_INTEL */
+
+/* cl_image_info */
+/* enum CL_IMAGE_L0_HANDLE_INTEL */
+
+/* cl_device_info */
+#define CL_DEVICE_L0_HANDLE_INTEL                           0x42B4
+
+/* cl_platform_info */
+#define CL_PLATFORM_L0_DRIVER_HANDLE_INTEL                  0x42B5
 
 /***************************************************************
 * cl_qcom_perf_hint
